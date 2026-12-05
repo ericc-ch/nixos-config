@@ -1,0 +1,6 @@
+# whole ~/.claude is linked here; track only config, ignore runtime data
+# (credentials, history, projects, sessions, plugins, cache, ...)
+*
+!.gitignore
+!settings.json
+!CLAUDE.md

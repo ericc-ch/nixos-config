@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "defaultMode": "bypassPermissions"
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "autoMemoryEnabled": false,
+  "theme": "auto",
+  "switchModelsOnFlag": false
+}
