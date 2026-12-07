@@ -1,11 +1,11 @@
 {
-  "version": "1.24.3b",
+  "version": "1.25.1b",
   "x86_64-linux": {
-    "url": "https://github.com/zen-browser/desktop/releases/download/1.24.3b/zen.linux-x86_64.tar.xz",
-    "hash": "sha256-3eS05EACEowv8+/FYHTmccJO/+Vv0ZKrLu45clQeGi0="
+    "url": "https://github.com/zen-browser/desktop/releases/download/1.25.1b/zen.linux-x86_64.tar.xz",
+    "hash": "sha256-NmzFRPa0sEGBXn9HUu3CtJHmqLCpQ9K8sE/nzZRa/yk="
   },
   "aarch64-linux": {
-    "url": "https://github.com/zen-browser/desktop/releases/download/1.24.3b/zen.linux-aarch64.tar.xz",
-    "hash": "sha256-d8BL2wV1q5GMHW9B0EpVmW0iY4JKA5LcGz843rhzpXo="
+    "url": "https://github.com/zen-browser/desktop/releases/download/1.25.1b/zen.linux-aarch64.tar.xz",
+    "hash": "sha256-0rgcwimimmHXhz2aw2syeaVECpqBz8xHU1ayPQ49bAs="
   }
 }
