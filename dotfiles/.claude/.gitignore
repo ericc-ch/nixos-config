@@ -4,3 +4,9 @@
 !.gitignore
 !settings.json
 !CLAUDE.md
+# skills/ holds one symlink per ~/.agents skill; Claude also writes
+# claude.ai-synced skills and a trash dir here, which stay ignored
+!skills/
+!skills/*
+skills/synced/
+skills/.trash/

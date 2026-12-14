@@ -10,6 +10,11 @@ binds {
     // GlobalShortcuts portal, so the binding lives here.
     Mod+H repeat=false { spawn "hex" "dictation" "toggle"; }
 
+    // Annotate — screen + voice + red-pen capture for a coding agent.
+    // Same portal gap as dictation, so Hex's own capture hotkey (F9) never
+    // fires here; the bind spawns the CLI toggle instead. Press again to stop.
+    Mod+Shift+H repeat=false { spawn "hex" "annotate" "toggle"; }
+
     // Audio — Hokum's volume card follows WirePlumber, so the binds hit
     // wpctl; pamixer keeps unmute-on-raise. Mic mute stays on swayosd-client
     // (Hokum has no input-volume card).

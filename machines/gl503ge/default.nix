@@ -228,6 +228,32 @@ in
       Install.WantedBy = [ "default.target" ];
     };
 
+    systemd.user.services.pc-bridge = {
+      Unit.Description = "PC Bridge local Effect daemon";
+      Service = {
+        WorkingDirectory = "%h/projects/pc-bridge";
+        EnvironmentFile = "%h/.config/pc-bridge/daemon.env";
+        ExecStart = "%h/.local/share/mise/shims/bun run --cwd packages/daemon start";
+        Restart = "on-failure";
+        RestartSec = "3s";
+      };
+      Install.WantedBy = [ "default.target" ];
+    };
+
+    systemd.user.services.pc-bridge-tunnel = {
+      Unit = {
+        Description = "PC Bridge Cloudflare Tunnel";
+        After = [ "pc-bridge.service" ];
+      };
+      Service = {
+        EnvironmentFile = "%h/.config/pc-bridge/tunnel.env";
+        ExecStart = "${pkgs.cloudflared}/bin/cloudflared tunnel --no-autoupdate run";
+        Restart = "always";
+        RestartSec = "5s";
+      };
+      Install.WantedBy = [ "default.target" ];
+    };
+
     home.packages = with pkgs; [
       krita
       google-chrome-dev

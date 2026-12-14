@@ -9,11 +9,25 @@ set -eu
 
 cd "$(dirname "$0")/.."
 
+# Apps this repo pins but does not install (commented out in home/shared.nix),
+# so bumping them is wasted work: zcode's updater downloads ~140 MB to hash a
+# release it then never builds. Nothing here affects the rebuild — packages
+# that are not in the closure are never built — it only skips the bump. Delete
+# a name when you install the app, then run this script once.
+not_installed="zcode chatgpt"
+
 # Each pkgs/<name>/update.sh rewrites pkgs/<name>/metadata.json (version +
 # SRI hash) from its upstream release API.
 update_pkgs() {
     for update in pkgs/*/update.sh; do
         [ -x "$update" ] || continue
+        name="$(basename "$(dirname "$update")")"
+        case " $not_installed " in
+        *" $name "*)
+            echo "$name: skipped (not installed)"
+            continue
+            ;;
+        esac
         "$update"
     done
 }

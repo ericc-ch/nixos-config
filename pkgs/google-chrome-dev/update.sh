@@ -1,43 +1,37 @@
 #!/usr/bin/env bash
-# Chrome Dev is not on GitHub. Google publishes Linux channel versions at:
+# Chrome Dev is not on GitHub releases. Google's apt repository (named
+# "stable", but it carries every channel) publishes an index with each deb's
+# Filename and SHA256:
 #
-#   https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/dev/versions/all/releases
+#   https://dl.google.com/linux/chrome/deb/dists/stable/main/binary-amd64/Packages
 #
-# The Deb for a listed version can lag the API, so this walks newest-first
-# until a Deb actually fetches. There is no digest API, so the hash comes
-# from `nix store prefetch-file` (same idea as zcode downloading to hash).
+# So — like chatgpt and hokum — the bump reads the hash instead of downloading
+# the deb to compute it. The versionhistory API is not needed either: the index
+# only lists a version once its deb is actually published, and it carries the
+# Debian revision the URL needs (`161.0.8198.0-1`).
 set -euo pipefail
 
 dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-api="https://versionhistory.googleapis.com/v1/chrome/platforms/linux/channels/dev/versions/all/releases?pageSize=20"
-deb_base="https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-unstable"
+repo="https://dl.google.com/linux/chrome/deb"
+index="$repo/dists/stable/main/binary-amd64/Packages"
 
-releases="$(curl -fsSL "$api")"
-mapfile -t versions < <(jq -r '.releases[].version' <<<"$releases")
-if [ "${#versions[@]}" -eq 0 ]; then
-  echo "google-chrome-dev: could not parse $api" >&2
+packages="$(curl -fsSL "$index")"
+stanza="$(awk '/^Package: google-chrome-unstable$/{ found = 1 } found && /^$/ { exit } found' <<<"$packages")"
+
+apt_version="$(grep -m1 '^Version: ' <<<"$stanza" | cut -d' ' -f2)"
+path="$(grep -m1 '^Filename: ' <<<"$stanza" | cut -d' ' -f2)"
+sha256="$(grep -m1 '^SHA256: ' <<<"$stanza" | cut -d' ' -f2)"
+if [ -z "$apt_version" ] || [ -z "$path" ] || [ -z "$sha256" ]; then
+  echo "google-chrome-dev: could not parse the google-chrome-unstable stanza of $index" >&2
   exit 1
 fi
 
-version=""
-url=""
-hash=""
-for candidate in "${versions[@]}"; do
-  candidate_url="${deb_base}/google-chrome-unstable_${candidate}-1_amd64.deb"
-  if prefetch="$(nix store prefetch-file --json --hash-type sha256 "$candidate_url" 2>/dev/null)"; then
-    version="$candidate"
-    url="$candidate_url"
-    hash="$(jq -r .hash <<<"$prefetch")"
-    break
-  fi
-done
+# Drop the Debian revision (`-1`): metadata.json's version is the upstream one.
+version="${apt_version%-*}"
+url="$repo/$path"
+hash="$(nix hash convert --to sri --hash-algo sha256 "$sha256")"
 
-if [ -z "$version" ] || [ -z "$hash" ] || [ "$hash" = null ]; then
-  echo "google-chrome-dev: no published Dev Deb among ${#versions[@]} versions" >&2
-  exit 1
-fi
-
-if [ "$url" = "$(jq -r .url "$dir/metadata.json")" ]; then
+if [ "$version" = "$(jq -r .version "$dir/metadata.json")" ]; then
   echo "google-chrome-dev: $version (up to date)"
   exit 0
 fi

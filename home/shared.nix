@@ -482,4 +482,17 @@ in
     ".config/kitty/themes/gruvbox.conf".source = link ".config/kitty/themes/gruvbox.conf";
     ".config/opencode".source = link ".config/opencode";
   };
+
+  # Claude Code keeps user-scope MCP servers in ~/.claude.json, which is
+  # also its runtime state, so it can't be linked. Overwrite just its
+  # mcpServers with the same file antigravity reads (identical schema).
+  home.activation.claudeMcpServers = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    cfg="$HOME/.claude.json"
+    [ -f "$cfg" ] || echo '{}' > "$cfg"
+    tmp="$(mktemp "$cfg.XXXXXX")"
+    ${lib.getExe pkgs.jq} --slurpfile m ${../dotfiles/.gemini/config/mcp_config.json} \
+      '.mcpServers = $m[0].mcpServers' "$cfg" > "$tmp"
+    chmod 600 "$tmp"
+    mv "$tmp" "$cfg"
+  '';
 }

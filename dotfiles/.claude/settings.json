@@ -5,5 +5,6 @@
   "skipDangerousModePermissionPrompt": true,
   "autoMemoryEnabled": false,
   "theme": "auto",
-  "switchModelsOnFlag": false
+  "switchModelsOnFlag": false,
+  "precomputeCompactionEnabled": false
 }
