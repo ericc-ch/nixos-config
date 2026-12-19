@@ -2,7 +2,6 @@
 
 ## Code
 
-- Read the `code-conventions` skill before writing code.
 - Simple code != simplistic. Simple is clean, obvious, and robust. Simplistic is short, naive, and brittle. Write simple code, not simplistic code.
 - Optimize for the cleanest code, not the line count, the typing speed, or a small PR. More code and more churn are fine when they remove hidden behavior or handle a real case.
 - Take the change that fixes the known wrong behavior, even when it is larger.

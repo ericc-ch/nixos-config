@@ -136,6 +136,7 @@ in
       # Browsers
       helium-browser
       zen-browser
+      executor-browse
 
       # AI
       grok-bot
@@ -495,4 +496,37 @@ in
     chmod 600 "$tmp"
     mv "$tmp" "$cfg"
   '';
+
+  systemd.user.services.remotebox = {
+    Unit = {
+      Description = "Remotebox local Effect daemon";
+      ConditionPathExists = [
+        "%h/.config/remotebox/daemon.env"
+        "%h/projects/remotebox/dist/remotebox-daemon"
+      ];
+    };
+    Service = {
+      WorkingDirectory = "%h/projects/remotebox";
+      EnvironmentFile = "%h/.config/remotebox/daemon.env";
+      ExecStart = "%h/projects/remotebox/dist/remotebox-daemon";
+      Restart = "on-failure";
+      RestartSec = "3s";
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
+
+  systemd.user.services.remotebox-tunnel = {
+    Unit = {
+      Description = "Remotebox Cloudflare Tunnel";
+      After = [ "remotebox.service" ];
+      ConditionPathExists = "%h/.config/remotebox/tunnel.env";
+    };
+    Service = {
+      EnvironmentFile = "%h/.config/remotebox/tunnel.env";
+      ExecStart = "${pkgs.cloudflared}/bin/cloudflared tunnel --no-autoupdate run";
+      Restart = "always";
+      RestartSec = "5s";
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
 }

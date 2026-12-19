@@ -156,6 +156,28 @@ in
     wantedBy = [ "multi-user.target" ];
   };
 
+  systemd.services.wifi-restart = {
+    description = "Bounce Wi-Fi radio to clear wedged connections";
+    after = [ "NetworkManager.service" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.writeShellScript "wifi-restart" ''
+        ${pkgs.networkmanager}/bin/nmcli radio wifi off
+        ${pkgs.coreutils}/bin/sleep 3
+        ${pkgs.networkmanager}/bin/nmcli radio wifi on
+      ''}";
+    };
+  };
+
+  systemd.timers.wifi-restart = {
+    description = "Restart Wi-Fi twice daily (06:00 and 18:00 WIB)";
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "*-*-* 06,18:00:00";
+      Persistent = false;
+    };
+  };
+
   services.sunshine = {
     enable = false;
     openFirewall = true;
@@ -223,32 +245,6 @@ in
       Service = {
         ExecStart = "%h/.local/share/mise/shims/opencode serve --service";
         Restart = "on-failure";
-        RestartSec = "5s";
-      };
-      Install.WantedBy = [ "default.target" ];
-    };
-
-    systemd.user.services.pc-bridge = {
-      Unit.Description = "PC Bridge local Effect daemon";
-      Service = {
-        WorkingDirectory = "%h/projects/pc-bridge";
-        EnvironmentFile = "%h/.config/pc-bridge/daemon.env";
-        ExecStart = "%h/.local/share/mise/shims/bun run --cwd packages/daemon start";
-        Restart = "on-failure";
-        RestartSec = "3s";
-      };
-      Install.WantedBy = [ "default.target" ];
-    };
-
-    systemd.user.services.pc-bridge-tunnel = {
-      Unit = {
-        Description = "PC Bridge Cloudflare Tunnel";
-        After = [ "pc-bridge.service" ];
-      };
-      Service = {
-        EnvironmentFile = "%h/.config/pc-bridge/tunnel.env";
-        ExecStart = "${pkgs.cloudflared}/bin/cloudflared tunnel --no-autoupdate run";
-        Restart = "always";
         RestartSec = "5s";
       };
       Install.WantedBy = [ "default.target" ];

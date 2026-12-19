@@ -44,6 +44,7 @@
                 (final: prev: {
                   # ly = pkgs-stable.ly;
                   helium-browser = prev.callPackage ./pkgs/helium-browser { };
+                  executor-browse = prev.callPackage ./pkgs/executor-browse { };
                   google-chrome-dev = prev.callPackage ./pkgs/google-chrome-dev { };
                   zen-browser = (prev.callPackage ./pkgs/zen-browser { }).default;
                   grok-bot = prev.callPackage ./pkgs/grok-bot { };
