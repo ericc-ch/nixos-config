@@ -142,7 +142,7 @@ in
       grok-bot
       # zcode
       # chatgpt
-      opencode-desktop
+      # opencode-desktop
       t3
 
       # Games

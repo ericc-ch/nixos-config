@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 # release it then never builds. Nothing here affects the rebuild — packages
 # that are not in the closure are never built — it only skips the bump. Delete
 # a name when you install the app, then run this script once.
-not_installed="zcode chatgpt"
+not_installed="zcode chatgpt opencode-desktop"
 
 # Each pkgs/<name>/update.sh rewrites pkgs/<name>/metadata.json (version +
 # SRI hash) from its upstream release API.

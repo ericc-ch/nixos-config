@@ -40,3 +40,4 @@ aube = "latest"
 # would otherwise need a new exclusion. The npm tarball is a launcher that
 # SHA-256 pins the GitHub release archive it downloads.
 "npm:executor" = { version = "beta", trust_policy_excludes = ["executor"] }
+"pipx:google-colab-cli" = "latest"
