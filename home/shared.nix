@@ -139,7 +139,7 @@ in
       executor-browse
 
       # AI
-      grok-bot
+      # grok-bot
       # zcode
       # chatgpt
       # opencode-desktop
