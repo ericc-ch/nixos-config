@@ -2,9 +2,22 @@
   "permissions": {
     "defaultMode": "bypassPermissions"
   },
-  "skipDangerousModePermissionPrompt": true,
+  "model": "opus",
+  "workflowKeywordTriggerEnabled": false,
+  "spinnerTipsEnabled": false,
+  "clawdFileProgressEnabled": true,
+  "modelSettings": {
+    "claude-opus-5-6": {
+      "effortLevel": "high"
+    }
+  },
+  "promptSuggestionEnabled": false,
+  "awaySummaryEnabled": false,
   "autoMemoryEnabled": false,
+  "skipDangerousModePermissionPrompt": true,
   "theme": "auto",
+  "precomputeCompactionEnabled": false,
   "switchModelsOnFlag": false,
-  "precomputeCompactionEnabled": false
+  "fileCheckpointingEnabled": false,
+  "enableArtifact": false
 }
