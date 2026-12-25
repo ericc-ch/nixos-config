@@ -499,26 +499,22 @@ in
 
   systemd.user.services.remotebox = {
     Unit = {
-      Description = "Remotebox local Effect daemon";
-      ConditionPathExists = [
-        "%h/.config/remotebox/daemon.env"
-        "%h/projects/remotebox/dist/remotebox-daemon"
-      ];
+      Description = "Remotebox";
+      # Written by `remotebox login`.
+      ConditionPathExists = "%h/.config/remotebox/node.json";
     };
     Service = {
-      WorkingDirectory = "%h/projects/remotebox";
-      EnvironmentFile = "%h/.config/remotebox/daemon.env";
-      ExecStart = "%h/projects/remotebox/dist/remotebox-daemon";
+      ExecStart = "%h/projects/remotebox/dist/remotebox";
       Restart = "on-failure";
       RestartSec = "3s";
     };
     Install.WantedBy = [ "default.target" ];
   };
 
+  # Only for T3 Code. Remotebox runs its own tunnel.
   systemd.user.services.remotebox-tunnel = {
     Unit = {
-      Description = "Remotebox Cloudflare Tunnel";
-      After = [ "remotebox.service" ];
+      Description = "T3 Code Cloudflare Tunnel";
       ConditionPathExists = "%h/.config/remotebox/tunnel.env";
     };
     Service = {
