@@ -80,4 +80,7 @@ binds {
 
     // Keyboard shortcuts inhibitor escape hatch
     Mod+Escape allow-inhibiting=false repeat=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // Stops the agent that uses the desktop. `bloodbend resume` lets it act again.
+    Mod+Shift+Escape allow-inhibiting=false allow-when-locked=true repeat=false { spawn "bloodbend" "stop"; }
 }

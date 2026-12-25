@@ -180,6 +180,9 @@ in
     shell = pkgs.fish;
   };
 
+  # Apps describe their windows over this, which bloodbend reads.
+  services.gnome.at-spi2-core.enable = true;
+
   networking.networkmanager.enable = true;
   networking.firewall.trustedInterfaces = [
     "virbr0"

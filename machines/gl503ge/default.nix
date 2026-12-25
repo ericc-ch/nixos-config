@@ -219,6 +219,21 @@ in
       Install.WantedBy = [ "default.target" ];
     };
 
+    # Serves T3 Code at t3.ericc.ch. Set up in ~/projects/t3-tunnel.
+    systemd.user.services.t3-tunnel = {
+      Unit = {
+        Description = "T3 Code Cloudflare Tunnel";
+        After = [ "t3.service" ];
+      };
+      Service = {
+        EnvironmentFile = "%h/.config/t3-tunnel/tunnel.env";
+        ExecStart = "${pkgs.cloudflared}/bin/cloudflared tunnel --no-autoupdate run";
+        Restart = "always";
+        RestartSec = "5s";
+      };
+      Install.WantedBy = [ "default.target" ];
+    };
+
     systemd.user.services.t3-update = {
       Unit.Description = "Update T3 Code nightly and restart the server";
       Service = {

@@ -3,6 +3,7 @@
   pkgs,
   config,
   hex,
+  bloodbend,
   ...
 }:
 
@@ -39,7 +40,12 @@ let
   hokum = pkgs.callPackage ../pkgs/hokum { };
 in
 {
-  imports = [ hex.homeManagerModules.hex ];
+  imports = [
+    hex.homeManagerModules.hex
+    # Runs the daemon with niri. Mod+Shift+Escape stops the agent, see
+    # niri/binds.kdl.
+    bloodbend.homeModules.default
+  ];
 
   wayland.systemd.target = "niri.service";
 
@@ -507,21 +513,6 @@ in
       ExecStart = "%h/projects/remotebox/dist/remotebox";
       Restart = "on-failure";
       RestartSec = "3s";
-    };
-    Install.WantedBy = [ "default.target" ];
-  };
-
-  # Only for T3 Code. Remotebox runs its own tunnel.
-  systemd.user.services.remotebox-tunnel = {
-    Unit = {
-      Description = "T3 Code Cloudflare Tunnel";
-      ConditionPathExists = "%h/.config/remotebox/tunnel.env";
-    };
-    Service = {
-      EnvironmentFile = "%h/.config/remotebox/tunnel.env";
-      ExecStart = "${pkgs.cloudflared}/bin/cloudflared tunnel --no-autoupdate run";
-      Restart = "always";
-      RestartSec = "5s";
     };
     Install.WantedBy = [ "default.target" ];
   };

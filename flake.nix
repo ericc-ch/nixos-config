@@ -13,6 +13,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    # Lets agents see and use the desktop. Keeps its own nixpkgs, so this is
+    # the build its tests ran on.
+    bloodbend.url = "github:ericc-ch/bloodbend";
   };
 
   outputs =
@@ -21,6 +24,7 @@
       nixpkgs-stable,
       home-manager,
       hex,
+      bloodbend,
       ...
     }:
     let
@@ -48,6 +52,21 @@
                   google-chrome-dev = prev.callPackage ./pkgs/google-chrome-dev { };
                   zen-browser = (prev.callPackage ./pkgs/zen-browser { }).default;
                   grok-bot = prev.callPackage ./pkgs/grok-bot { };
+                  # TODO: Remove once nixpkgs's proton-vpn pname matches the
+                  # project metadata name (proton-vpn-gtk-app), as required by
+                  # pythonMetadataCheckPhase.
+                  proton-vpn = prev.proton-vpn.overrideAttrs {
+                    pname = "proton-vpn-gtk-app";
+                  };
+                  # TODO: Remove once nixpkgs places the pre-fetched nvtop copy
+                  # where magpie's build.rs expects it:
+                  # debug/build/magpie-platform-linux/native, not debug/build/native.
+                  mission-center = prev.mission-center.overrideAttrs (old: {
+                    postPatch = old.postPatch + ''
+                      mkdir -p $SRC_DIR/build/subprojects/magpie/src/debug/build/magpie-platform-linux
+                      ln -sfn ../native $SRC_DIR/build/subprojects/magpie/src/debug/build/magpie-platform-linux/native
+                    '';
+                  });
                   zcode = prev.callPackage ./pkgs/zcode { };
                   chatgpt = prev.callPackage ./pkgs/chatgpt { };
                   opencode-desktop = prev.callPackage ./pkgs/opencode-desktop { };
@@ -71,7 +90,7 @@
               ];
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.extraSpecialArgs = { inherit hex; };
+              home-manager.extraSpecialArgs = { inherit hex bloodbend; };
             }
           ];
         };
