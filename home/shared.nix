@@ -510,7 +510,7 @@ in
       ConditionPathExists = "%h/.config/remotebox/node.json";
     };
     Service = {
-      ExecStart = "%h/projects/remotebox/dist/remotebox";
+      ExecStart = "%h/projects/remotebox/dist/remotebox daemon --cloudflared ${lib.getExe pkgs.cloudflared}";
       Restart = "on-failure";
       RestartSec = "3s";
     };
