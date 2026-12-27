@@ -24,11 +24,11 @@
         "psychoscript-src": "psychoscript-src"
       },
       "locked": {
-        "lastModified": 1798349082,
-        "narHash": "sha256-Fr3cLINamiJ4Qnd6XZVBg0d004ak9/ymRbcAVRhwFQo=",
+        "lastModified": 1798363543,
+        "narHash": "sha256-cAWsIE2V60+XruoLVypPgTdjGlDfj1D1KJRDCMf1Wz4=",
         "owner": "ericc-ch",
         "repo": "bloodbend",
-        "rev": "d6e83443498a630f414600e3c41bb475153f35dc",
+        "rev": "8ee361e1b57046d249ad1970c4fede428dc8fb41",
         "type": "github"
       },
       "original": {
