@@ -145,7 +145,7 @@ in
 
       # Browsers
       helium-browser
-      zen-browser
+      # zen-browser
       executor-browse
 
       # AI
