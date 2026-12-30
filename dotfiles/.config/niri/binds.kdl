@@ -3,7 +3,7 @@ binds {
     // Applications
     Mod+T repeat=false { spawn "kitty" "--single-instance"; }
     Mod+E repeat=false { spawn "nautilus"; }
-    Alt+Space repeat=false { spawn "vicinae" "toggle"; }
+    Alt+Space repeat=false { spawn "switchblade"; }
 
     // Hex (local dictation) — Mod+H toggles: press to record, press again to
     // stop and paste. Hex's own shortcut setting is unused without a

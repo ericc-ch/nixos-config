@@ -38,6 +38,9 @@ let
   # Prebuilt signed release (pkgs/hokum), not the flake's source build:
   # compiling Hokum builds Rune and the PipeWire/BlueZ bindings.
   hokum = pkgs.callPackage ../pkgs/hokum { };
+
+  # Launcher. Prebuilt release (pkgs/switchblade).
+  switchblade = pkgs.callPackage ../pkgs/switchblade { };
 in
 {
   imports = [
@@ -100,6 +103,7 @@ in
       bluetui
       hokum
       mission-center
+      switchblade
 
       # Media & downloads
       ffmpeg
@@ -439,9 +443,9 @@ in
     };
 
     vicinae = {
-      enable = true;
+      enable = false;
       systemd = {
-        enable = true;
+        enable = false;
         target = "niri.service";
       };
     };
@@ -480,6 +484,7 @@ in
     ".config/niri".source = link ".config/niri";
     ".config/pnpm".source = link ".config/pnpm";
     ".config/quickshell".source = link ".config/quickshell";
+    ".config/switchblade".source = link ".config/switchblade";
     ".config/swayosd".source = link ".config/swayosd";
     ".config/vicinae".source = link ".config/vicinae";
     ".config/waybar".source = link ".config/waybar";
@@ -502,6 +507,24 @@ in
     chmod 600 "$tmp"
     mv "$tmp" "$cfg"
   '';
+
+  # The resident launcher. Alt+Space in niri/binds.kdl runs `switchblade`,
+  # which toggles this instance's window.
+  systemd.user.services.switchblade = {
+    Unit = {
+      Description = "Switchblade launcher";
+      After = [ "niri.service" ];
+      PartOf = [ "niri.service" ];
+    };
+    Service = {
+      ExecStart = "${lib.getExe switchblade} --background";
+      # Launched apps share this cgroup and must outlive a restart.
+      KillMode = "process";
+      Restart = "on-failure";
+      RestartSec = "3s";
+    };
+    Install.WantedBy = [ "niri.service" ];
+  };
 
   systemd.user.services.remotebox = {
     Unit = {

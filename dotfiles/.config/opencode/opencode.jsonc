@@ -6,6 +6,17 @@
 
   "permissions": [
     { "action": "external_directory", "resource": "*", "effect": "allow" },
+
+    // OpenCode auto-discovers ~/.claude/skills, which drags in the
+    // claude.ai-synced skills from dotfiles/.claude/skills/synced/. Deny all
+    // skills, then whitelist only the ones we want.
+    { "action": "skill", "resource": "*", "effect": "deny" },
+    { "action": "skill", "resource": "teach-me", "effect": "allow" },
+    { "action": "skill", "resource": "executor:*", "effect": "allow" },
+    { "action": "skill", "resource": "browse:*", "effect": "allow" },
+    { "action": "skill", "resource": "opencode", "effect": "allow" },
+    { "action": "skill", "resource": "report", "effect": "allow" },
+    { "action": "skill", "resource": "baku", "effect": "allow" },
   ],
 
   // No pull requests, ever, unless the user asks for one in that turn.
@@ -53,6 +64,12 @@
         "environment": {
           "OPENCODE_BROWSER_RUNTIME": "auto-update",
         },
+      },
+      "baku": {
+        "type": "local",
+        "command": ["/home/erickc/.local/bin/ba", "mcp"],
+        "cwd": "~",
+        "pool": true,
       },
     },
   },

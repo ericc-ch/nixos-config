@@ -221,6 +221,16 @@ in
       # Fonts
       fontconfig
       freetype
+      # Bloodshot prebuilt CLI (XCB, 2D text/image, GL utility, FFmpeg 8 sonames)
+      libxcb
+      harfbuzz
+      fribidi
+      cairo
+      libexif
+      libGLU
+      libpng
+      zlib
+      ffmpeg_8
     ];
     gamescope.enable = true;
     localsend.enable = true;

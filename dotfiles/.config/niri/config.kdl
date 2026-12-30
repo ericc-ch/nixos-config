@@ -52,6 +52,16 @@ window-rule {
     geometry-corner-radius 4
 }
 
+// Switchblade is an ordinary window, not a layer surface. It draws its own
+// rounded corners on transparency, which niri's border would fill in.
+window-rule {
+    match app-id="^switchblade$"
+    open-floating true
+    border {
+        off
+    }
+}
+
 layer-rule {
     match namespace="^awww-daemon$"
     place-within-backdrop true

@@ -34,3 +34,11 @@ dotfiles/.pi/agent/extensions/*/bun.lock
 # python bytecode caches (regenerated on import, tied to the interpreter version)
 __pycache__/
 *.pyc
+
+# switchblade: the OpenCode password, plus files that can hold personal
+# details (this repo is public)
+dotfiles/.config/switchblade/opencode.password*
+dotfiles/.config/switchblade/snippets.tsv
+dotfiles/.config/switchblade/weather.tsv
+dotfiles/.config/switchblade/overrides.tsv
+dotfiles/.config/switchblade/widgets.tsv
