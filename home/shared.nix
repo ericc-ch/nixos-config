@@ -529,6 +529,8 @@ in
   systemd.user.services.remotebox = {
     Unit = {
       Description = "Remotebox";
+      After = [ "network-online.target" ];
+      Wants = [ "network-online.target" ];
       # Written by `remotebox login`.
       ConditionPathExists = "%h/.config/remotebox/node.json";
     };
