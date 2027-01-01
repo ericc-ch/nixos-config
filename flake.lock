@@ -3,16 +3,16 @@
     "blood-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798335802,
-        "narHash": "sha256-2u4qny62ikTgKrgdQzO0ZXVj7nXwHL4GJCtEB6c1bFE=",
+        "lastModified": 1798735412,
+        "narHash": "sha256-yHTDueTIymCHJX32tec03V4sPdI+tYPFbg7ZGFlEWsY=",
         "owner": "anomalyco",
         "repo": "blood",
-        "rev": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+        "rev": "e81cbcb1b714fe58b5f7105029795fb684385674",
         "type": "github"
       },
       "original": {
         "owner": "anomalyco",
-        "ref": "v0.0.25",
+        "ref": "v0.0.29",
         "repo": "blood",
         "type": "github"
       }
@@ -24,11 +24,11 @@
         "psychoscript-src": "psychoscript-src"
       },
       "locked": {
-        "lastModified": 1798513613,
-        "narHash": "sha256-Sn2W+T0cWHdsxgI8dNbMAiTEMKwLNDvtA3QkDrbJxiE=",
+        "lastModified": 1798763816,
+        "narHash": "sha256-tR8q0yJT8nvCY/CY3MOYzrXBj/N4X+GUH05GTXegKYI=",
         "owner": "ericc-ch",
         "repo": "bloodbend",
-        "rev": "afd1a002595834cd2e220f1a03d6239bd417c820",
+        "rev": "55a08ca69b5525b5dd8c4d273854b284f3b931cb",
         "type": "github"
       },
       "original": {
