@@ -197,6 +197,13 @@ in
     home.file.".config/mbx/config.toml".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/.config/mbx/config.toml";
 
+    # T3 Code settings. Link the two files, not the dir: the rest of userdata
+    # is databases, secrets and logs. T3 saves through the links.
+    home.file.".t3/userdata/settings.json".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/.t3/userdata/settings.json";
+    home.file.".t3/userdata/keybindings.json".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/.t3/userdata/keybindings.json";
+
     # T3 Code server. Tailscale Serve route is published by
     # systemd.services.tailscale-serve-routes in this file.
     systemd.user.services.t3 = {

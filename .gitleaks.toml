@@ -13,9 +13,13 @@ keywords = ["crsr_"]
 # Vendored web-guidance guides quote WebCrypto examples that name a hybrid
 # key-encapsulation algorithm. Its name trips the generic-api-key entropy
 # rule, so allow that one exact string rather than the guides tree.
+# T3's keybindings.json stores chords under "key", which trips the same rule.
 [allowlist]
-description = "Crypto algorithm names in vendored WebCrypto examples"
-regexes = ['''MLKEM768-X25519''']
+description = "Crypto algorithm names and T3 key chords"
+regexes = [
+  '''MLKEM768-X25519''',
+  '''^mod\+shift\+(enter|arrowup|arrowdown)$''',
+]
 
 [[rules]]
 id = "modal-proxy-token"
