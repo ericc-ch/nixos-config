@@ -50,42 +50,13 @@
     "provider": "random",
   },
 
-  "mcp": {
-    "servers": {
-      // stdio, not the remote HTTP endpoint: one `executor login` on the CLI
-      // and every agent shares the same credentials and grant.
-      "executor": {
-        "type": "local",
-        "command": ["/home/erickc/.local/share/mise/shims/executor", "mcp"],
-      },
-      "browse": {
-        "type": "local",
-        "command": ["/home/erickc/.local/bin/browse", "mcp"],
-        "environment": {
-          "OPENCODE_BROWSER_RUNTIME": "auto-update",
-        },
-      },
-      "baku": {
-        "type": "local",
-        "command": ["/home/erickc/.local/bin/ba", "mcp"],
-        "cwd": "~",
-        "pool": true,
-      },
-    },
-  },
-
   // Smaller context window to force auto compaction earlier
   "providers": {
     "opencode-go": {
       "models": {
         "deepseek-v4.1-flash": {
           "limit": {
-            "context": 300000,
-          },
-        },
-        "glm-5.3-flash": {
-          "limit": {
-            "context": 300000,
+            "context": 400000,
           },
         },
       },
